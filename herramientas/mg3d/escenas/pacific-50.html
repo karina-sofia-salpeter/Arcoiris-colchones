@@ -30,7 +30,7 @@ pieza3d({ duracion: 2.7, movimiento: { muestras: 8, obturador: 0.5 } },
   let s = 11; const az = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
   const cols = [0xF2C14E, 0xFFFFFF, 0xE8A93A, 0x1E3A6E, 0xFFE7A3];
   const conf = new THREE.Group(); scene.add(conf);
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 0; i++) {
     const c = cols[i % cols.length], esOro = c === 0xF2C14E || c === 0xE8A93A;
     const m = new THREE.Mesh(i % 4 === 0 ? new THREE.CircleGeometry(0.13, 14) : new THREE.PlaneGeometry(0.30, 0.13),
       esOro ? new THREE.MeshPhysicalMaterial({ color: c, metalness: 0.7, roughness: 0.3, emissive: 0x5A3A00, emissiveIntensity: 0.4, envMapIntensity: 2.5, side: THREE.DoubleSide })
@@ -40,7 +40,14 @@ pieza3d({ duracion: 2.7, movimiento: { muestras: 8, obturador: 0.5 } },
       rx: (az() - 0.5) * 22, ry: (az() - 0.5) * 22, rz: (az() - 0.5) * 12, d: az() * 0.12, f: az() * 6 };
     m.visible = false; conf.add(m);
   }
-  const T50 = 1.05; // momento en que llega a 50
+  const T50 = 1.05;
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512; const gx = cv.getContext('2d');
+  let rg = gx.createRadialGradient(256,256,0,256,256,256); rg.addColorStop(0,'rgba(255,250,235,1)'); rg.addColorStop(0.08,'rgba(255,230,170,.85)'); rg.addColorStop(0.3,'rgba(255,200,90,.18)'); rg.addColorStop(1,'rgba(255,200,90,0)');
+  gx.fillStyle = rg; gx.fillRect(0,0,512,512);
+  const raya = (w, h) => { const l = gx.createLinearGradient(256-w,0,256+w,0); l.addColorStop(0,'rgba(255,225,160,0)'); l.addColorStop(.5,'rgba(255,248,230,.95)'); l.addColorStop(1,'rgba(255,225,160,0)'); gx.fillStyle = l; gx.fillRect(256-w,256-h,2*w,2*h); };
+  raya(256, 2.5); gx.save(); gx.translate(256,256); gx.rotate(Math.PI/2); gx.translate(-256,-256); raya(110, 2); gx.restore();
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthTest: false, toneMapped: false })); scene.add(flare); // momento en que llega a 50
   return (t) => {
     if (listo < 51) return;
     // contador: 0 → 50 con frenada suave
@@ -55,6 +62,9 @@ pieza3d({ duracion: 2.7, movimiento: { muestras: 8, obturador: 0.5 } },
     // barrido de luz por el oro al llegar a 50
     const b = k(t, T50, T50 + 0.7); barrido.intensity = b > 0 && b < 1 ? 60 * Math.sin(b * Math.PI) : 0;
     barrido.position.set(lerp(-3.5, 3.5, C.entradaSalidaCubica ? C.entradaSalidaCubica(b) : b), 0.2, 1.6);
+    const fb = k(t, T50 + 0.05, T50 + 0.85); flare.visible = fb > 0 && fb < 1;
+    if (flare.visible) { const e = Math.sin(fb * Math.PI); flare.material.opacity = e; flare.scale.setScalar(lerp(1.5, 4.2, e)); flare.material.rotation = 0;
+      flare.position.set(lerp(-1.6, 1.9, C.salidaCubica ? C.salidaCubica(fb) : fb), lerp(0.75, 0.35, fb), 0.9); }
     // confeti: estalla en 50, cae con gravedad y roce, girando
     conf.children.forEach((m) => {
       const u = m.userData, tt = t - T50 - u.d;
