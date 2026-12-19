@@ -11,8 +11,8 @@
  ["corazon","Latido → corazón 3D",21.37,22.9,0.8,0.19],
  ["medidas","Medidas del colchón 3D",22.9,25.23,0.8,0.19],
  ["ruta","Ruta de envío + pin 3D",25.26,27.13,0.9,0.2],
- ["flechas","Flechas al link 3D",27.16,29.49,"w170",0.72],
+ ["flechas","Flechas al link 3D",27.16,29.49,"w170",0.6],
  ["medidas","Medidas del colchón 3D",35.8,38.13,0.8,0.19],
  ["ruta","Ruta de envío + pin 3D",38.66,40.53,0.9,0.2],
- ["flechas","Flechas al link 3D",40.5,42.83,"w170",0.72]
+ ["flechas","Flechas al link 3D",40.5,42.83,"w170",0.6]
 ]
