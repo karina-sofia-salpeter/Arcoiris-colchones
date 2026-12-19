@@ -11,7 +11,7 @@
 </script>
 <script type="module">
 import { pieza3d, THREE } from '../motor/piezas3d.js';
-pieza3d({ duracion: 2.7, movimiento: { muestras: 8, obturador: 0.5 } },
+pieza3d({ duracion: 2.7, niebla: false, movimiento: { muestras: 8, obturador: 0.5 } },
   ({ P, W, H, MG, scene, camara, luces, texto3d, encuadre }) => {
   const { k, lerp, curvas: C } = MG, D = P.duracion;
   const oro = new THREE.MeshPhysicalMaterial({ color: 0xD99A1E, metalness: 0.95, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 2.0, emissive: 0x3A2200, emissiveIntensity: 0.3 });

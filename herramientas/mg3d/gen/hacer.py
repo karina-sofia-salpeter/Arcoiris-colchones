@@ -13,7 +13,7 @@ html=f'''<!doctype html>
 <script type="module">
 import {{ pieza3d }} from '../motor/piezas3d.js';
 import {{ THREE, oro, perla, vidrio, plano, lucesOro, sprite, lineaLuz, estrella, estrellaFacetada, ORO }} from './oro.js';
-pieza3d({{ duracion: {dur}, movimiento: {{ muestras: {mov}, obturador: 0.5 }} }}, (ctx) => {{
+pieza3d({{ duracion: {dur}, niebla: false, movimiento: {{ muestras: {mov}, obturador: 0.5 }} }}, (ctx) => {{
   const {{ P, W, H, MG, scene, camara, luces, texto3d, encuadre, obj }} = ctx; const {{ k, lerp, curvas: C }} = MG, D = P.duracion;
   lucesOro(scene, luces);
 {cuerpo}
